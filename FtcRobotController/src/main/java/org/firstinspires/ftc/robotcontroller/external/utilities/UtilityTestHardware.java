@@ -56,16 +56,6 @@ import java.util.Set;
 @Utility(name = "Test Hardware", description = "Test hardware devices in your robot configuration")
 @SuppressWarnings("unused")
 public class UtilityTestHardware extends OpMode {
-    protected static class Device {
-        String configName;
-        HardwareDevice hardwareDevice;
-
-        Device(String name, HardwareDevice device) {
-            this.configName = name;
-            this.hardwareDevice = device;
-        }
-    }
-
     int numDevice = 0;
     List<Device> deviceList = new ArrayList<>();
 
@@ -84,7 +74,7 @@ public class UtilityTestHardware extends OpMode {
 
     @Override
     public void loop() {
-        if (deviceList.isEmpty()){
+        if (deviceList.isEmpty()) {
             telemetry.addData("No Devices", "Found");
             return;
         }
@@ -197,8 +187,19 @@ public class UtilityTestHardware extends OpMode {
     void testAnalogSensor(AnalogSensor analogSensor) {
         telemetry.addData("Voltage", analogSensor.readRawVoltage());
     }
+
     void testDigitalChannel(DigitalChannel digitalChannel) {
         telemetry.addData("State", digitalChannel.getState());
+    }
+
+    protected static class Device {
+        String configName;
+        HardwareDevice hardwareDevice;
+
+        Device(String name, HardwareDevice device) {
+            this.configName = name;
+            this.hardwareDevice = device;
+        }
     }
 
 }

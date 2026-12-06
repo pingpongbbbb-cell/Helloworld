@@ -1,20 +1,18 @@
 package org.firstinspires.ftc.teamcode;
 
 public class Debouncer {
+    private double sumOfNumber;
+    private double times;
+    private int inEveryMs;
+    private boolean ticked;
+    private double lastTickTime;
+    private boolean initialized = false;
     public Debouncer(int inEveryMs) {
         if (inEveryMs <= 0) {
             throw new IllegalArgumentException("inEveryMs must be greater than 0");
         }
         this.inEveryMs = inEveryMs;
     }
-
-    private double sumOfNumber;
-    private double times;
-    private int inEveryMs;
-    private boolean ticked;
-
-    private double lastTickTime;
-    private boolean initialized = false;
 
     public void append(double number) {
         sumOfNumber += number;
